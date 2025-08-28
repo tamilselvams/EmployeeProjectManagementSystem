@@ -1,0 +1,67 @@
+
+# 🌱 Default settings (shared across all profiles)
+
+spring:
+  application:
+    name: employee-project-management-system
+
+---
+
+# 👨‍💻 Development profile
+spring:
+  # old version of spring ->  spring.profiles.active : dev
+  # new version of spring ->  spring.config.activate.on-profile:dev
+  config:
+    activate:
+     on-profile: dev
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/epms_dev?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8081
+
+---
+
+# 🧪 Test profile
+spring:
+  config:
+    activate:
+     on-profile: test
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/epms?useSSL=false&serverTimezone=UTC
+    username: test_user
+    password: test_pass
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+server:
+  port: 8082
+
+---
+
+# 🚀 Production profile
+spring:
+  config:
+    activate:
+     on-profile: prod
+  datasource:
+    url: jdbc:mysql://prod-server:3306/epms?useSSL=false&serverTimezone=UTC
+    username: prod_user
+    password: prod_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+server:
+  port: 8080
